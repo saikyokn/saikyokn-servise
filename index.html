@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { margin: 0; height: 100vh; display: flex; overflow: hidden; background: transparent; font-family: sans-serif; }
+        #side-bar {
+            width: 80px; height: 100vh; background: rgba(255,255,255,0.25);
+            backdrop-filter: blur(30px); border-right: 1px solid rgba(255,255,255,0.4);
+            display: flex; flex-direction: column; align-items: center; padding-top: 20px;
+        }
+        .tab {
+            width: 50px; height: 50px; margin-bottom: 15px; background: rgba(255,255,255,0.2);
+            border: 1px solid white; border-radius: 15px; display: flex; align-items: center;
+            justify-content: center; color: white; cursor: pointer; transition: 0.3s;
+        }
+        .tab:hover { background: white; color: #333; }
+        #main-area { flex: 1; display: flex; flex-direction: column; }
+        #dock {
+            height: 80px; background: rgba(255,255,255,0.15); backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; padding: 0 20px;
+        }
+        input { flex: 1; padding: 12px; border-radius: 20px; border: 1px solid white; background: rgba(255,255,255,0.2); color: white; margin-right: 10px; }
+        .btn { background: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div id="side-bar">
+        <div class="tab" onclick="window.api.goHome()">🏠</div>
+        <div class="tab" onclick="window.api.loadURL('google.com')">G</div>
+        <div class="tab" onclick="window.api.loadURL('youtube.com')">YT</div>
+    </div>
+    <div id="main-area">
+        <div style="flex:1"></div>
+        <div id="dock">
+            <input type="text" id="url-input" placeholder="URLを入力...">
+            <button class="btn" id="toggle-btn">最大展開</button>
+        </div>
+    </div>
+    <script>
+        let isMax = false;
+        document.getElementById('toggle-btn').onclick = () => {
+            if(!isMax){ window.api.maximizeView(); event.target.innerText='通常'; isMax=true; }
+            else { window.api.resetView(); event.target.innerText='最大展開'; isMax=false; }
+        };
+        document.getElementById('url-input').addEventListener('keypress', (e) => {
+            if(e.key==='Enter') window.api.loadURL(e.target.value);
+        });
+    </script>
+</body>
+</html>
